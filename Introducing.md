@@ -1,4 +1,3 @@
-# Videna PHP Framework
 PHP MVC Micro-Framework, developed by HostBrook Ltd. This fast and lightweight MVC framework was developed to use at the shared hostings for small-size projects.
 
 * Matches PSR-1, PSR-4, PSR-5 and PSR-12 Standards Recommendations.
