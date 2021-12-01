@@ -53,7 +53,7 @@ Now, you can create custom application models. There is a couple of simple rules
 - Each model class needs to be extended from the base class `\Videna\Models\Database`.
 - Each method needs to start with `$db = static::getDB();` to connect with database.
 
-Example of the application model `\App\Models\Settings` that works with a fake table `settings`:
+_Example_ of the application model `\App\Models\Settings` that works with a fake table `settings`:
 
 ```shell
 namespace App\Models;
@@ -93,7 +93,7 @@ Model::getAll()
 - No parameters are required.
 - Returns array with all records or FALSE.
 
-Example, get all users from table `users`:
+_Example._ Get all users from table `users`:
 
 ```shell
 $users = Users::getAll();
@@ -109,15 +109,15 @@ here:
 - `$limit` is a number of records to get, for example: 1. Default is '*' what means "all records".
 - Returns array with record(s) or FALSE.
 
-Example 1 - Get all users from table `users`:
+_Example 1._ Get all users from table `users`:
 ```shell
 $users = Users::get();
 ```
-Example 2 - Get all admin users from table `users`:
+_Example 2._ Get all admin users from table `users`:
 ```shell
 $admins = Users::get([ 'account' => 200 ]);
 ```
-Example 3 - Get one user from the table `users`, by user email:
+_Example 3._ Get one user from the table `users`, by user email:
 ```shell
 $user = Users::get(['email' => 'john.doe@domain.com'], 1);
 ```
@@ -131,7 +131,7 @@ here:
 - `$criteria` is an array of criteria, for example: `['email' => 'john.doe@domain.com']`.
 - returns number of records or FALSE.
 
-_Example 1 - Count all admin users in table `users`:_
+_Example 1._ Count all admin users in table `users`:
 ```shell
 $adminsQty = Users::count([ 'account' => 200 ]);
 ```
@@ -145,7 +145,7 @@ here:
 - `$criteria` is an array of inserted data.
 - returns inserted record ID.
 
-Example - Add new record in table `users`:
+_Example._ Add new record in table `users`:
 ```shell
 $userID = Users::add([
     'name' => 'John',
@@ -163,6 +163,11 @@ here:
 - `$criteria` is an array of criteria for deleted records.
 - `$condition` is a string with logic for criteria, by default 'AND'.
 - returns a number of rows affected by the SQL statement.
+
+_Example._ Delete user from the table `users`, by user ID:
+```shell
+$user = Users::get(['email' => 'john.doe@domain.com'], 1);
+```
 
 # RAW SQL
 
