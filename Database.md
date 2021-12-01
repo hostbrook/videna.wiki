@@ -18,6 +18,7 @@ Next, create an Administrator, the record in table `users` with account setting 
 ```shell
 INSERT INTO `users` (`name`, `last_name`, `email`, `account`, `lang`) VALUES ('Name', 'LastName', 'admin.email@domain.com', '200', 'en');
 ```
+# Work process
 Now, you can create custom application models. Place your application models in the folder `\App\Models\` and extend from class `Database`.
 Example of the application model `Settings` that works with table `settings`:
 ```shell
