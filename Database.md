@@ -78,8 +78,8 @@ class Settings extends Database
 # Pre-cooked SQL
 
 For any of your application models, you can use pre-cooked SQL requests.
-To use pre-cooked SQL requests:
-- use namespace:
+To use pre-cooked SQL requests, here a couple of rules:
+- at any controllers where you call the model, use namespace `\Videna\Models\Database`:
 ```shell
 use \Videna\Models\Database;
 ```
@@ -153,6 +153,16 @@ $userID = Users::add([
     'email' => 'john.doe@domain.com'
 ]);
 ```
+
+## del()
+Delete record(s) from DB by one or more criteria for the existing model
+```shell
+Model::del($criteria, $condition = 'AND');
+```
+here:
+- `$criteria` is an array of criteria for deleted records.
+- `$condition` is a string with logic for criteria, by default 'AND'.
+- returns a number of rows affected by the SQL statement.
 
 # RAW SQL
 
