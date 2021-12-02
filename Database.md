@@ -107,7 +107,7 @@ Model::get($criteria = [], $limit = '*');
 here:
 - `$criteria` is array of search criteria, for example: `['email' => 'john.doe@domain.com']`, default is empty array what means "no specific criteria".
 - `$limit` is a number of records to get, for example: 1. Default is '*' what means "all records".
-- Returns array with record(s) or FALSE.
+- Returns array with the record(s) or FALSE.
 
 _Example 1._ Get all users from table `users`:
 ```shell
@@ -131,7 +131,7 @@ here:
 - `$criteria` is an array of criteria, for example: `['email' => 'john.doe@domain.com']`.
 - returns number of records or FALSE.
 
-_Example 1._ Count all admin users in table `users`:
+_Example._ Count all admin users in the table `users`:
 ```shell
 $adminsQty = Users::count([ 'account' => 200 ]);
 ```
@@ -164,9 +164,9 @@ here:
 - `$condition` is a string with logic for criteria, by default 'AND'.
 - returns a number of rows affected by the SQL statement.
 
-_Example._ Delete user from the table `users`, by user ID:
+_Example._ Delete one user from the table `users`, by user email:
 ```shell
-$user = Users::get(['email' => 'john.doe@domain.com'], 1);
+Users::del(['email' => 'john.doe@domain.com']);
 ```
 
 # RAW SQL
