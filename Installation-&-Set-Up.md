@@ -1,5 +1,6 @@
+Installation with demo website
 
-**Step 1.** Via Composer, install the Videna demo project in the folder **above** your project root at your local host:
+Via Composer, install the Videna demo project in the folder **above** your project root at your local host:
 ```shell
 composer create-project hostbrook/videna project_name
 ```
@@ -10,18 +11,30 @@ The command above will:
 
 _Note: the 'project_name' folder is a project root, but you need to setup at your hosting the Document Root: 'project_name'/public/_
 
-**Step 2.** Update all required dependencies:
+Next, update all required dependencies:
 ```shell
 composer update
 ```
 
-**Step 3.** Make your application
+## Configure work environment
 
-**Step 4.** Upload your application to the web hosting.
+The next step right after installation is a configuration of your application. All configuration files are in the folder `/App/configs/`:
 
-## Upgrading
+- `/configs/app.config.php` - main application config file. Here you can override some framework settings and add your own settings. You can get access to any setting from this file using static class `Config`:
+```
+Config::get(string $setting):string|int|bool
+```
 
-Whenever there is a new release, then from the command line in your **project root**:
+- `/configs/env.localhost.example.php` and `/configs/env.production.example.php` are examples of file `env.php` with general application environment You need to create own file `env.php` for each your application environment (at localhost, at hosting, etc.) and set all settings specifically for the each of them.settings. You need to create own file `env.php` at all your eviroment (localhost, hosting, etc.) and set all settings. More about that read in section 'Configure work environment'
+
+- `/configs/mail.config.php` - PHPMailer configuration file with email and mail server settings. 
+
+- `/configs/routes.php` - this file should contain all registered routes of your application. More about that read in the section 'Routing'
+
+
+## Updating framework
+
+Whenever there is a new release of Videna framework, then from the command line in your **project root**:
 
 ```shell
 composer update
