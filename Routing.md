@@ -95,3 +95,9 @@ Route::view('/{lang}/', 'index')->where(['lang' => 'ru|en'])->name('home');
 Route::add('/dashboard', 'Admin\\Dashboard@Index')->name('dashboard');
 Route::add('/{lang}/dashboard', 'Admin\\Dashboard@Index')->where(['lang' => 'ru|en'])->name('dashboard');
 ```
+Now, you can get access to route name in your controller using router's parameter `$routeName`:
+```
+use \Videna\Core\Router;
+
+$currentRouteName = Router::$routeName;
+```
