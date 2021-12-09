@@ -1,4 +1,4 @@
-Installation with demo website
+## Installation with demo website
 
 Via Composer, install the Videna demo project in the folder **above** your project root at your local host:
 ```shell
