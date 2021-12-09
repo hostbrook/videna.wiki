@@ -1,18 +1,84 @@
-We made routing as simple as possible with the shortest way of routes declaration.
-All what you need is register all routes at the file `/App/configs/routes.php`.
+We made routing as simple as possible, with the shortest way of routes declaration.
+All what you need is to register all routes at the file `/App/configs/routes.php`.
 
 ## View Routes
-
 If your route only needs to return a view (for example, a static page), you may use the `Route::view` method:
 
 ```
 Route::view(string $url_template, string $path): object
 ```
 Here:
-- `url_template` is URL template
-- `path` is path to the View, relatively from application `/App/` folder. Extension `.php` added automatically.
+- `$url_template` is URL template
+- `$path` is path to the View, relatively from application `/App/` folder. Extension `.php` added automatically.
 
-Example:
+_Example_. To show view `/App/Views/index.php`:
 ```
+use \Videna\Core\Route;
+
 Route::view('/home', 'index');
+```
+
+## Assign a controller to a route 
+If some logic is required before showing the view you need to assign your custom controller and action for the route. For that you may use the `Route::add` method.
+This method allows you to register routes that respond to any HTTP verb (GET, POST, etc.):
+```
+Route::add(string $url_template, string $controller@action): object
+```
+Here:
+- `$url_template` is URL template
+- `$controller@action` is a string with controller name and action name. Controller should be declared with namespace relatively from `App\\Controllers\\`.
+
+_Example_. To run controller `Dashboard` from the folder `/App/Controllers/Admin/Dashboard.php` and action `actionShowLog`:
+```
+use \Videna\Core\Route;
+
+Route::add('/dashboard', 'Admin\\Dashboard@ShowLog');
+```
+
+## Redirect Routes
+If you are defining a route that redirects to another URI, you may use the `Route::redirect` method:
+```
+Route::redirect(string $from, string $to, ?int $status_code): void
+```
+Here:
+- `$from` is URL template that will be redirected. 
+- `$to` is URL redirected to.
+- `$status_code` is redirection status code, by default 302.
+
+_Example_:
+```
+use \Videna\Core\Route;
+
+Route::view('/search-engine', 'https://google.com');
+```
+
+## Route Parameters
+Sometimes you will need to capture segments of the URI within your route. 
+
+_For example_, you may need to show a article with the specific ID from the URL. You may do so by defining route parameters:
+```
+use \Videna\Core\Route;
+
+Route::add('/blog/{article_id}', 'Blog@ShowArticle');
+```
+Now, you can get access to parameter `article_id` in your controller using router's method `get`:
+```
+use \Videna\Core\Router;
+
+$article_id = Router::get('article_id');
+```
+You may define as many route parameters as required by your route.
+
+
+## Regular Expression Constraints
+You may constrain the format of your route parameters using the `where` method on a route instance. The `where` method accepts the name of the parameter and a regular expression defining how the parameter should be constrained:
+
+```
+use \Videna\Core\Route;
+
+Route::add('/admin/get-user/{name}', 'Admin\\Dashboard@GetUser')->where('name', '[A-Za-z]+');
+
+Route::add('/admin/get-user/{id}','Admin\\Dashboard@GetUser')->where('id', '[0-9]+');
+
+Route::add('/admin/get-user/{id}/{name}', 'Admin\\Dashboard@GetUser')->where(['id' => '[0-9]+', 'name' => '[a-z]+']);
 ```
