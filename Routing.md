@@ -82,3 +82,15 @@ Route::add('/admin/get-user/{id}','Admin\\Dashboard@GetUser')->where('id', '[0-9
 
 Route::add('/admin/get-user/{id}/{name}', 'Admin\\Dashboard@GetUser')->where(['id' => '[0-9]+', 'name' => '[a-z]+']);
 ```
+
+## Named Routes
+Named routes let define the current route name wherever in controller. You may specify a name for a route by chaining the `name` method onto the route definition:
+
+_Examples_:
+```
+use \Videna\Core\Route;
+Route::view('/', 'Page/index')->name('home');
+Route::view('/{lang}/', 'Page/index')->where(['lang' => 'ru|en'])->name('home');
+Route::add('/dashboard', 'Page\Dashboard@Index')->name('dashboard');
+Route::add('/{lang}/dashboard', 'Page\Dashboard@Index')->where(['lang' => 'ru|en'])->name('dashboard');
+```
