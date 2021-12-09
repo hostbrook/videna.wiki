@@ -42,15 +42,15 @@ If you are defining a route that redirects to another URI, you may use the `Rout
 Route::redirect(string $from, string $to, ?int $status_code): void
 ```
 Here:
-- `$from` is URL template that will be redirected. 
-- `$to` is URL redirected to.
-- `$status_code` is redirection status code, by default 302.
+- `$from` is URL template that should be redirected. 
+- `$to` is target URL.
+- `$status_code` is the redirection status code; by default 302.
 
 _Example_:
 ```
 use \Videna\Core\Route;
 
-Route::view('/search-engine', 'https://google.com');
+Route::redirect('/search-engine', 'https://google.com');
 ```
 
 ## Route Parameters
