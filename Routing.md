@@ -89,6 +89,7 @@ Named routes let define the current route name wherever in controller. You may s
 _Examples_:
 ```
 use \Videna\Core\Route;
+
 Route::view('/', 'Page/index')->name('home');
 Route::view('/{lang}/', 'Page/index')->where(['lang' => 'ru|en'])->name('home');
 Route::add('/dashboard', 'Page\Dashboard@Index')->name('dashboard');
