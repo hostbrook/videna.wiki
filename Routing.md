@@ -90,8 +90,8 @@ _Examples_:
 ```
 use \Videna\Core\Route;
 
-Route::view('/', 'Page/index')->name('home');
-Route::view('/{lang}/', 'Page/index')->where(['lang' => 'ru|en'])->name('home');
-Route::add('/dashboard', 'Page\Dashboard@Index')->name('dashboard');
-Route::add('/{lang}/dashboard', 'Page\Dashboard@Index')->where(['lang' => 'ru|en'])->name('dashboard');
+Route::view('/', 'index')->name('home');
+Route::view('/{lang}/', 'index')->where(['lang' => 'ru|en'])->name('home');
+Route::add('/dashboard', 'Admin\\Dashboard@Index')->name('dashboard');
+Route::add('/{lang}/dashboard', 'Admin\\Dashboard@Index')->where(['lang' => 'ru|en'])->name('dashboard');
 ```
