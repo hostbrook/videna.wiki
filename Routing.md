@@ -34,6 +34,7 @@ use \Videna\Core\Route;
 
 Route::add('/dashboard', 'Admin\\Dashboard@Index');
 ```
+_Note_: Do not forget to declare required View in the controller action.
 
 ## Redirect Routes
 If you are defining a route that redirects to another URI, you may use the `Route::redirect` method:
@@ -71,20 +72,19 @@ You may define as many route parameters as required by your route.
 
 
 ## Regular Expression Constraints
-You may constrain the format of your route parameters using the `where` method on a route instance. The `where` method accepts the name of the parameter and a regular expression defining how the parameter should be constrained:
+You may constrain the format of your route parameters using the `where` method on a route instance. The `where` method accepts the name of the parameter and a regular expression (in array) defining how the parameter should be constrained.
 
+_Examples_:
 ```
 use \Videna\Core\Route;
 
-Route::add('/admin/get-user/{name}', 'Admin\\Dashboard@GetUser')->where('name', '[A-Za-z]+');
-
-Route::add('/admin/get-user/{id}','Admin\\Dashboard@GetUser')->where('id', '[0-9]+');
-
+Route::add('/admin/get-user/{name}', 'Admin\\Dashboard@GetUser')->where(['name' => '[A-Za-z]+']);
+Route::add('/admin/get-user/{id}','Admin\\Dashboard@GetUser')->where(['id' => '[0-9]+']);
 Route::add('/admin/get-user/{id}/{name}', 'Admin\\Dashboard@GetUser')->where(['id' => '[0-9]+', 'name' => '[a-z]+']);
 ```
 
 ## Named Routes
-Named routes let define the current route name wherever in controller. You may specify a name for a route by chaining the `name` method onto the route definition:
+Named routes let define the current route name wherever in controller. You may specify a name for a route by chaining the `name` method onto the route definition.
 
 _Examples_:
 ```
