@@ -28,11 +28,11 @@ Here:
 - `$url_template` is URL template
 - `$controller@action` is a string with controller name and action name. Controller should be declared with namespace relatively from `App\\Controllers\\`.
 
-_Example_. To run controller `Dashboard` from the folder `/App/Controllers/Admin/Dashboard.php` and action `actionShowLog`:
+_Example_. To run controller `Dashboard` from the folder `/App/Controllers/Admin/Dashboard.php` and default action:
 ```
 use \Videna\Core\Route;
 
-Route::add('/dashboard', 'Admin\\Dashboard@ShowLog');
+Route::add('/dashboard', 'Admin\\Dashboard@Index');
 ```
 
 ## Redirect Routes
