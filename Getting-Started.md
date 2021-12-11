@@ -61,7 +61,7 @@ Files in the root directory required for control of your Composer and Git depend
 
 ## Workflow
 
-**Step 1. Install framework **
+**Step 1. Install framework**
 
 Install framework via Composer. Videna framework comes with pre-cooked demo site that gives your impression about base functionality which you can easily modify and extend. More about that read in the section 'Installation'
 
