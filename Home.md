@@ -1,3 +1,10 @@
+<p align="center"><a href="https://videna.hostbrook.com" target="_blank"><img src="https://videna.hostbrook.com/img/videna-logo-white.png"></a></p>
+<p align="center">
+<a href="https://github.com/hostbrook/videna"><img alt="GitHub release (latest by date)" src="https://img.shields.io/github/v/release/hostbrook/videna"></a>
+<a href="https://github.com/hostbrook/videna-fwk"><img alt="GitHub code size in bytes" src="https://img.shields.io/github/languages/code-size/hostbrook/videna-fwk"></a>
+<a href="https://github.com/hostbrook/videna"><img alt="License" src="https://img.shields.io/github/license/hostbrook/videna"></a>
+</p>
+
 # Videna PHP Framework
 
 PHP MVC Micro-Framework, developed by [HostBrook Ltd](https://hostbrook.com).
