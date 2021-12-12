@@ -1,4 +1,4 @@
-<p align="center"><a href="https://videna.hostbrook.com" target="_blank"><img src="https://videna.hostbrook.com/img/videna-logo-white.png"></a></p>
+<p align="center"><a href="https://videna.hostbrook.com" target="_blank"><img src="https://videna.hostbrook.com/img/videna-logo-green.png"></a></p>
 <p align="center">
 <a href="https://github.com/hostbrook/videna"><img alt="GitHub release (latest by date)" src="https://img.shields.io/github/v/release/hostbrook/videna"></a>
 <a href="https://github.com/hostbrook/videna-fwk"><img alt="GitHub code size in bytes" src="https://img.shields.io/github/languages/code-size/hostbrook/videna-fwk"></a>
@@ -16,8 +16,8 @@ This fast and lightweight MVC framework was developed to use at the shared hosti
 - Pre-cooked for Maria/MySQL databases via PDO.
 - Pre-cooked AJAX Handler and Cron jobs controllers.
 - Multi-language support.
-- Super light: 60 kB size of the framework core.
+- Super light: 53 kB size of the framework core.
 
-The framework's landing page is a clone of this repository: [https://videna.hostbrook.com](https://videna.hostbrook.com)
+The framework landing page is a clone of this repository: [https://videna.hostbrook.com](https://videna.hostbrook.com)
 
-The framework's documantation: [https://github.com/hostbrook/videna/wiki](https://github.com/hostbrook/videna/wiki)
+The framework documantation: [https://github.com/hostbrook/videna/wiki](https://github.com/hostbrook/videna/wiki)
