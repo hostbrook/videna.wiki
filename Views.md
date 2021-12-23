@@ -9,29 +9,30 @@ A simple view looks like this:
 
 <html>
     <body>
-        <h1>Hello, <?php echo $name; ?></h1>
+        <h1>Hello, <?= $name ?></h1>
     </body>
 </html>
 ````
 
 # Layouts
 
-If you want to split views on parts (for example: header, footer, menu, etc.) and include them into called view, you can use PHP function `include` and constant `PATH_VIEWS` that contains path to the folder `\App\Views\`.
+If you want to split view on parts (for example: header, footer, menu, etc.) and include them into main view, you can use PHP function `include` and constant `PATH_VIEWS` that contains path to the folder `\App\Views\`.
 
-For example lets create next folders structure:
+For example, let's create the next folder structure:
+
 ````
 \App\Views\
           \inc\header.php
           \inc\footer.php
           \index.php
 ````
-With this structure you can connect files `header` and `footer` in the file 'index.php'
+With this structure you can connect files `header` and `footer` in the file `index.php`
 
 ````
 <?php include PATH_VIEWS . 'inc/header.php' ?>
 
 <!-- CONTENT index.php -->
-<p>Some content
+<p>Some content</p>
 <!-- END CONTENT index.php -->
 
 <?php include PATH_VIEWS . 'inc/footer.php' ?>
@@ -41,7 +42,7 @@ With this structure you can connect files `header` and `footer` in the file 'ind
 > ````
 > use \Videna\Core\Route;
 >
-> Route::view('/home', 'index');
+> Route::view('/home', 'index.php');
 >````
 
 
