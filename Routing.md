@@ -109,5 +109,5 @@ $currentRouteName = Route::$name;
 - in any view, using property `name`:
 
 ```
-<?= route->name ?>
+<?= $route->name ?>
 ```
