@@ -9,13 +9,13 @@ Route::view(string $url_template, string $path): object
 ```
 Here:
 - `$url_template` is URL template
-- `$path` is path to the View, relatively from application `/App/` folder. Extension `.php` added automatically.
+- `$path` is path to the View, relatively from application `/App/` folder.
 
 _Example_. To show view `/App/Views/index.php`:
 ```
 use \Videna\Core\Route;
 
-Route::view('/home', 'index');
+Route::view('/home', 'index.php');
 ```
 
 ## Assign a controller to a route 
@@ -95,9 +95,11 @@ Route::view('/{lang}/', 'index')->where(['lang' => 'ru|en'])->name('home');
 Route::add('/dashboard', 'Admin\\Dashboard@Index')->name('dashboard');
 Route::add('/{lang}/dashboard', 'Admin\\Dashboard@Index')->where(['lang' => 'ru|en'])->name('dashboard');
 ```
-Now, you can get access to route name in your controller using router's parameter `$routeName`:
-```
-use \Videna\Core\Router;
 
-$currentRouteName = Router::$routeName;
+Now, you can get access to route name in your controller using route property `$name`:
+
+```
+use \Videna\Core\Route;
+
+$currentRouteName = Route::$name;
 ```
