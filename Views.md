@@ -1,4 +1,4 @@
-#Basic usage
+# Basic usage
 
 Views contain the HTML served by your application, and serve as a convenient method of separating your controller and domain logic from your presentation logic. Views are stored in the `App/Views/` directory and structure of this directory can be organized by your needs.
 
@@ -26,7 +26,7 @@ For example, let's create the next folder structure:
           \inc\footer.php
           \index.php
 ````
-With this structure you can connect files `header` and `footer` in the file `index.php`
+With this structure you can connect files `header` and `footer` in the file `index.php`:
 
 ````
 <?php include PATH_VIEWS . 'inc/header.php' ?>
@@ -38,7 +38,7 @@ With this structure you can connect files `header` and `footer` in the file `ind
 <?php include PATH_VIEWS . 'inc/footer.php' ?>
 ````
 
-> Do not forget to add file `index.php` into the registered routes list, for example:
+> _Note_. Do not forget to add file `index.php` into the registered routes list, for example:
 > ````
 > use \Videna\Core\Route;
 >
