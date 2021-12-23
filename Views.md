@@ -1,3 +1,50 @@
+#Basic usage
+
+Views contain the HTML served by your application, and serve as a convenient method of separating your controller and domain logic from your presentation logic. Views are stored in the `App/Views/` directory and structure of this directory can be organized by your needs.
+
+A simple view looks like this:
+
+````
+<!-- View stored in /App/Views/hello.php -->
+
+<html>
+    <body>
+        <h1>Hello, <?php echo $name; ?></h1>
+    </body>
+</html>
+````
+
+# Layouts
+
+If you want to split views on parts (for example: header, footer, menu, etc.) and include them into called view, you can use PHP function `include` and constant `PATH_VIEWS` that contains path to the folder `\App\Views\`.
+
+For example lets create next folders structure:
+````
+\App\Views\
+          \inc\header.php
+          \inc\footer.php
+          \index.php
+````
+With this structure you can connect files `header` and `footer` in the file 'index.php'
+
+````
+<?php include PATH_VIEWS . 'inc/header.php' ?>
+
+<!-- CONTENT index.php -->
+<p>Some content
+<!-- END CONTENT index.php -->
+
+<?php include PATH_VIEWS . 'inc/footer.php' ?>
+````
+
+> Do not forget to add file `index.php` into the registered routes list, for example:
+> ````
+> use \Videna\Core\Route;
+>
+> Route::view('/home', 'index');
+>````
+
+
 # Passing Data To Views
 
 ## Default passed data
@@ -40,7 +87,7 @@ The next data are passed into the each view by default:
 
 ## Passing custom data
 
-You can pass into the view any variables, arrays or objects. For that use static method `View::set` in the controller.
+You can pass into the view any variables, arrays or objects. For that use static method `View::set()` in the controller.
 
 _Example._
 
