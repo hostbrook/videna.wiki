@@ -96,10 +96,18 @@ Route::add('/dashboard', 'Admin\\Dashboard@Index')->name('dashboard');
 Route::add('/{lang}/dashboard', 'Admin\\Dashboard@Index')->where(['lang' => 'ru|en'])->name('dashboard');
 ```
 
-Now, you can get access to route name in your controller using route property `$name`:
+Now, you can get access to route name:
+
+- in any controller using static property `$name`:
 
 ```
 use \Videna\Core\Route;
 
 $currentRouteName = Route::$name;
+```
+
+- in any view, using property `name`:
+
+```
+<?= route->name ?>
 ```
