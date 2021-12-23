@@ -33,6 +33,34 @@ The next data are passed into the each view by default:
 ````
 
 **$config: array**
+````
 \\ provides data from config file, for example:
 <?= $_['default language'] ?>
+````
+
+## Passing custom data
+
+You can pass into the view any variables, arrays or objects. For that use static method `View::set` in the controller.
+
+_Example._
+
+````
+View::set([
+    // pass single parameter:
+    'param' => $someVariable,
+    // pass array:
+    'arr' => ['key' => 'value'],
+    // pass object:
+    'obj1' => (object)['key' => 'value'],
+    'obj2' => UserSettings::getAll()
+]);
+````
+with the code above you can retrieve data in the view:
+
+````
+<?= $param ?>
+<?= $arr['key'] ?>
+<?= obj1->key ?>
+<?= obj2->property ?>
+```` 
 
