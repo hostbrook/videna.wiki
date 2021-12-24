@@ -14,6 +14,24 @@ A simple view looks like this:
 </html>
 ````
 
+And to start to use it add file `hello.php` into the registered routes list, for example:
+
+````
+use \Videna\Core\Route;
+
+Route::view('/hello', 'hello.php');
+````
+
+If call controller/action, you must to set what view needs to be shown using the static property `View::$show`, for example:
+
+````
+use \Videna\Core\View;
+...
+
+View::$show = 'hello.php';
+````
+
+
 # Layouts
 
 If you want to split view on parts (for example: header, footer, menu, etc.) and include them into main view, you can use PHP function `include` and constant `PATH_VIEWS` that contains path to the folder `\App\Views\`.
