@@ -18,6 +18,7 @@ And to start to use it add file `hello.php` into the registered routes list, for
 
 ````
 use \Videna\Core\Route;
+...
 
 Route::view('/hello', 'hello.php');
 ````
@@ -59,6 +60,7 @@ With this structure you can connect files `header` and `footer` in the file `ind
 > _Note_. Do not forget to add file `index.php` into the registered routes list, for example:
 > ````
 > use \Videna\Core\Route;
+> ...
 >
 > Route::view('/home', 'index.php');
 >````
