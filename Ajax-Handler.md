@@ -2,27 +2,29 @@
 
 You can use provided Videna script `videna-ajax.js` that help you to catch errors and handle error description output.
 
-Any data returned from server should be in JSON format, by default two properties always returned:
+Any data returned from Videna framework are in JSON format, by default three properties always returned:
 
 ````
 success: function(data) {
-    console.log(data.response); // contains server's response code
-    console.log(data.state); // contains server's state or error description
+    console.log(data.response); // property '.response' contains server's response code
+    console.log(data.status); // property '.status' contains server's state or error description
+    $('div.html-body').html(data.view); // property '.view' contains rendered view or null
 }
 ````
 
 _Example 1:_ Output errors in browser console:
 
 ````
+<script src="https://code.jquery.com/jquery-latest.min.js"></script>
 <script src="/js/videna-ajax.js"></script>
-
+<script>
 $.ajax({
-    url: "/ajax/get-privacy-policy",
+    url: "/ajax/privacy-policy",
     dataType: 'json',
 
     success: function(data) {
        // Response from server has been received.
-       $('div.html-body').html(data.html);
+       $('div.html-body').html(data.view);
        $('span#text-body').text(data.text);
     },
 
@@ -32,13 +34,15 @@ $.ajax({
         jqXHRErrorHandler(jqXHR);
     }
 });
+</script>
 ````
 
 _Example 2:_ Catch errors and output description in browser console:
 
 ````
+<script src="https://code.jquery.com/jquery-latest.min.js"></script>
 <script src="/js/videna-ajax.js"></script>
-
+<script>
 $.ajax({
     url: "/ajax/social-login",
     data: {userData: userData},
@@ -62,9 +66,14 @@ $.ajax({
     }
 
 });
+</script>
 ````
 
-To set `data.text` or `data.html` use static method `View::set()` in the controller:
+## Passing data back to script
+
+To set any data that needs to be passed from controller back to JS script use the static method `View::set()`. 
+
+To render view, put the path to the view relatively to the folder `/App/Views/` in the property `View::$show`.
 
 _Example:_
 
@@ -75,14 +84,17 @@ use \Videna\Core\View;
 
 class Ajax extends \Videna\Controllers\AjaxHandler
 {
-    public function actionGetPrivacyPolicy()
+    public function actionTest()
     {
         View::set([
-            'text' => 'Text test phrase: user account: ' . User::get('account') . ', user language: ' . View::get('lang')
+            'text' => 'Text test phrase',
+            'html' => '<p>Text test phrase</p>',
+            'bool' => true,
+            'num' => 100
         ]);
 
-        // Put in 'html' the view '/Ajax/test.php':
-        View::$show = '/ajax/privacy.php';
+        // Put in 'view' the view '/App/Views/ajax/test-view.php':
+        View::$show = 'ajax/test-view.php';
     }
 }
 ````
