@@ -7,6 +7,7 @@ A simple AJAX request looks like this:
 <script>
 $.ajax({
     url: "/ajax-test",
+    data: {param: 'test'}
     dataType: 'json',
     success: function(data) {
        // Response from server has been received.
@@ -27,23 +28,18 @@ use \Videna\Core\Route;
 Route::view('/ajax-test', 'Ajax@Test');
 ````
 
-2. Add a controller to folder `/App/Controllers/`
+2. Add a controller `Ajax.php` to folder `/App/Controllers/`
 
 ````
 namespace App\Controllers;
 
-use \Videna\Core\View;
+use \Videna\Core\Router;
 
 class Ajax extends \Videna\Controllers\AjaxHandler
 {
     public function actionTest()
     {
-        View::set([
-            'text' => 'Text test phrase',
-            'html' => '<p>Text test phrase</p>',
-            'bool' => true,
-            'num' => 100
-        ]);
+        Log::add('Param: ' . Router::get('param'));
     }
 }
 ````
