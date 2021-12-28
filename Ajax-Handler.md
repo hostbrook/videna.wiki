@@ -112,8 +112,8 @@ $.ajax({
 
 Any data returned from Videna framework with the AJAX request are in JSON format. By default, three properties are always returned:
 
-- property `.response` contains server's response code number
-- property `.status` contains server's response state or short error description
+- property `.response` contains server's response code number.
+- property `.status` contains server's response state `200 OK` or an error state.
 - property `.view` may contain:
     - rendered view (for a quick access via route, see below), or:
     - HTML with error full description (in case server error), or
