@@ -1,10 +1,59 @@
-## Ajax request example
+# Basic usage
 
-You can use provided Videna script `videna-ajax.js` that help you to catch errors and handle error description output.
+A simple AJAX request looks like this:
+
+````
+<script src="https://code.jquery.com/jquery-latest.min.js"></script>
+<script>
+$.ajax({
+    url: "/ajax-test",
+    dataType: 'json',
+    success: function(data) {
+       // Response from server has been received.
+       console.log(data);
+    }
+});
+</script>
+````
+
+And to handle this request:
+
+1. add URL into the registered routes list, for example:
+
+````
+use \Videna\Core\Route;
+...
+
+Route::view('/ajax-test', 'Ajax@Test');
+````
+
+2. Add a controller to folder `/App/Controllers/`
+
+````
+namespace App\Controllers;
+
+use \Videna\Core\View;
+
+class Ajax extends \Videna\Controllers\AjaxHandler
+{
+    public function actionTest()
+    {
+        View::set([
+            'text' => 'Text test phrase',
+            'html' => '<p>Text test phrase</p>',
+            'bool' => true,
+            'num' => 100
+        ]);
+    }
+}
+````
 
 
+## Handle request errors
 
-_Example 1:_ Output errors in browser console:
+You can use provided Videna script `videna-ajax.js` that helps you to catch errors and handle error description output.
+
+_Example 1:_ Output errors in the browser console:
 
 ````
 <script src="https://code.jquery.com/jquery-latest.min.js"></script>
@@ -29,7 +78,7 @@ $.ajax({
 </script>
 ````
 
-_Example 2:_ Catch errors and output description in browser console:
+_Example 2:_ Catch errors and output description in the browser console:
 
 ````
 <script src="https://code.jquery.com/jquery-latest.min.js"></script>
@@ -88,6 +137,7 @@ $.ajax({
 });
 </script>
 ````
+
 
 ## Passing custom data
 
