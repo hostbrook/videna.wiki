@@ -2,15 +2,7 @@
 
 You can use provided Videna script `videna-ajax.js` that help you to catch errors and handle error description output.
 
-Any data returned from Videna framework are in JSON format, by default three properties always returned:
 
-````
-success: function(data) {
-    console.log(data.response); // property '.response' contains server's response code
-    console.log(data.status); // property '.status' contains server's state or error description
-    $('div.html-body').html(data.view); // property '.view' contains rendered view or null
-}
-````
 
 _Example 1:_ Output errors in browser console:
 
@@ -69,9 +61,37 @@ $.ajax({
 </script>
 ````
 
-## Passing data back to script
+# Passing data to JS script
 
-To set any data that needs to be passed from controller back to JS script use the static method `View::set()`. 
+## Default passed data
+
+Any data returned from Videna framework with the AJAX request are in JSON format. By default, three properties are always returned:
+
+- property `.response` contains server's response code
+- property `.status` contains server's response state or error description
+- property `.view` contains rendered view or `null`
+
+_Example:_ 
+
+````
+<script src="https://code.jquery.com/jquery-latest.min.js"></script>
+<script src="/js/videna-ajax.js"></script>
+<script>
+$.ajax({
+    url: "/ajax/privacy-policy",
+    dataType: 'json',
+    success: function(data) {
+       $('section#view').html(data.view);
+       console.log(data.response);
+       console.log(data.status);
+    }
+});
+</script>
+````
+
+## Passing custom data
+
+To set any data that needs to be passed from the controller back to JS script use the static method `View::set()`. 
 
 To render view, put the path to the view relatively to the folder `/App/Views/` in the property `View::$show`.
 
