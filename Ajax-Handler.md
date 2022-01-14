@@ -53,7 +53,7 @@ _Example_ of HTML file:
 <script src="https://code.jquery.com/jquery-latest.min.js"></script>
 <script>
 $.ajax({
-    url: "/ajax/show-html",
+    url: "/ajax/get-html",
     dataType: 'json',
     success: function(data) {
        $('div.html').html(data.view);
@@ -68,9 +68,9 @@ _Example_ of `routes.php` file:
 use \Videna\Core\Route;
 ...
 
-Route::view('/ajax-test', 'ajax/show.html');
+Route::view('/ajax/get-html', 'ajax/test.html');
 ````
-With this way the view from file `/App/Views/ajax/show.html` will be passed in the property `data.view` of AJAX response.
+With this way the view from file `/App/Views/ajax/test.html` will be passed in the property `data.view` of AJAX response.
 
 
 # Handle request errors
@@ -143,7 +143,7 @@ Any data returned from Videna framework with the AJAX request are in JSON format
 - property `.response` contains server's response code number.
 - property `.status` contains server's response state `200 OK` or an error state.
 - property `.view` may contain:
-    - rendered view (for a quick access via route, see below), or:
+    - rendered view (for a quick access via route), or:
     - HTML with error full description (in case server error), or
     - `null` (if neither error occurred nor view not provided).
 
