@@ -50,13 +50,14 @@ if you need simply load a view via AJAX and no controller is required, you can u
 
 _Example_ of HTML file:
 ````
+<div class="view"></div>
 <script src="https://code.jquery.com/jquery-latest.min.js"></script>
 <script>
 $.ajax({
     url: "/ajax/get-html",
     dataType: 'json',
     success: function(data) {
-       $('div.html').html(data.view);
+       $('div.view').html(data.view);
     }
 });
 </script>
@@ -89,8 +90,7 @@ $.ajax({
 
     success: function(data) {
        // Response from server has been received.
-       $('div.html-body').html(data.view);
-       $('span#text-body').text(data.text);
+
     },
 
     error: function(jqXHR, textStatus, errorThrown) {
@@ -143,13 +143,14 @@ Any data returned from Videna framework with the AJAX request are in JSON format
 - property `.response` contains server's response code number.
 - property `.status` contains server's response state `200 OK` or an error state.
 - property `.view` may contain:
-    - rendered view (for a quick access via route), or:
-    - HTML with error full description (in case server error), or
+    - rendered view (for a quick HTML loading via `Route::View()`), or:
+    - HTML with error full description (in case of server error), or
     - `null` (if neither error occurred nor view not provided).
 
 _Example:_ 
 
 ````
+<div id="view"></div>
 <script src="https://code.jquery.com/jquery-latest.min.js"></script>
 <script src="/js/videna-ajax.js"></script>
 <script>
@@ -157,7 +158,7 @@ $.ajax({
     url: "/ajax/privacy-policy",
     dataType: 'json',
     success: function(data) {
-       $('section#view').html(data.view);
+       $('div#view').html(data.view);
        console.log(data.response);
        console.log(data.status);
     }
@@ -168,7 +169,7 @@ $.ajax({
 
 ## Passing custom data
 
-To set any data that needs to be passed from the controller back to JS script use the static method `View::set()`. 
+You can set data in the controller to pass them back to JS, using the static method `View::set()`. 
 
 _Example:_
 
@@ -187,9 +188,6 @@ class Ajax extends \Videna\Controllers\AjaxHandler
             'bool' => true,
             'num' => 100
         ]);
-
-        // Put in 'view' the view '/App/Views/ajax/test-view.php':
-        View::$show = 'ajax/test-view.php';
     }
 }
 ````
