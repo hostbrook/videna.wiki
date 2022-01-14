@@ -19,13 +19,13 @@ $.ajax({
 
 And to handle this request:
 
-1. add URL into the registered routes list, for example:
+1. Add URL into the registered routes list, for example:
 
 ````
 use \Videna\Core\Route;
 ...
 
-Route::view('/ajax-test', 'Ajax@Test');
+Route::add('/ajax-test', 'Ajax@Test');
 ````
 
 2. Add a controller `Ajax.php` to folder `/App/Controllers/`
@@ -44,8 +44,36 @@ class Ajax extends \Videna\Controllers\AjaxHandler
 }
 ````
 
+# Load a simple view
 
-## Handle request errors
+if you need simply load a view via AJAX and no controller is required, you can use static method `Route::view`.
+
+_Example_ of HTML file:
+````
+<script src="https://code.jquery.com/jquery-latest.min.js"></script>
+<script>
+$.ajax({
+    url: "/ajax/show-html",
+    dataType: 'json',
+    success: function(data) {
+       $('div.html').html(data.view);
+    }
+});
+</script>
+````
+
+_Example_ of `routes.php` file:
+
+````
+use \Videna\Core\Route;
+...
+
+Route::view('/ajax-test', 'ajax/show.html');
+````
+With this way the view from file `/App/Views/ajax/show.html` will be passed in the property `data.view` of AJAX response.
+
+
+# Handle request errors
 
 You can use provided Videna script `videna-ajax.js` that helps you to catch errors and handle error description output.
 
@@ -142,8 +170,6 @@ $.ajax({
 
 To set any data that needs to be passed from the controller back to JS script use the static method `View::set()`. 
 
-To render view, put the path to the view relatively to the folder `/App/Views/` in the property `View::$show`.
-
 _Example:_
 
 ````
@@ -167,3 +193,13 @@ class Ajax extends \Videna\Controllers\AjaxHandler
     }
 }
 ````
+
+Also, you can pass HTML view through a parameter, for example:
+````
+$data = [ 'var1' => 'test'];
+View::set([
+    // View is here: '/App/Views/ajax/test-view.html':
+    'view' => View::render('ajax/test-view.html', $data)
+]);
+````
+where optional `$data` - some data that your view is required.
