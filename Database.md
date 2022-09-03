@@ -10,7 +10,7 @@ define('DB_PASSWORD', '<Database Password>');
 define('DB_HOST', 'localhost');
 ```
 
-There is a minimum of three tables is required for the correct work of the Videna framework: `users`, `tokens` and `Csrf_tokens`. 
+There is a minimum of two tables are required for the correct work of the Videna framework: `users` and `tokens`. 
 You can easily create them by the SQL below (for example via PHPMyAdmin):
 
 ```shell
@@ -30,15 +30,6 @@ CREATE TABLE `videna`.`tokens` (
     `user_id` INT UNSIGNED NOT NULL , 
     `public_key` VARCHAR(100) NOT NULL , 
     `private_key` VARCHAR(100) NOT NULL , 
-    `expires` INT UNSIGNED NOT NULL DEFAULT '0' , 
-    `date` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP , 
-    PRIMARY KEY (`id`)
-) ENGINE = InnoDB;
-
-CREATE TABLE `videna`.`crsf_tokens` ( 
-    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT , 
-    `device_id` VARCHAR(100) NOT NULL , 
-    `token` VARCHAR(100) NOT NULL , 
     `expires` INT UNSIGNED NOT NULL DEFAULT '0' , 
     `date` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP , 
     PRIMARY KEY (`id`)
