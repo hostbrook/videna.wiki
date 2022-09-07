@@ -99,15 +99,15 @@ class Ajax extends \Videna\Controllers\ApiController
 
 # Load a simple view
 
-if you need simply load a view via AJAX and no controller is required, you can use static method `Route::view`.
+if you need simply load a view via AJAX and no controller is required, you can use the static method `Route::view`.
 
-_Example_ of HTML file:
+_Example_ of HTML file via AJAX request:
 ````
 <div class="view"></div>
 <script src="https://code.jquery.com/jquery-latest.min.js"></script>
 <script>
 $.ajax({
-    url: "/ajax/privacy-policy",
+    url: "/api/privacy-policy",
     dataType: 'json',
     success: function(data) {
         $('.hb-privacy-body').html(data.view);
@@ -119,17 +119,35 @@ $.ajax({
 </script>
 ````
 
+_Example_ of HTML file via JavaScript FETCH:
+```
+const getModalBody = async () => {
+    try {
+        const response = await fetch('/api/privacy-policy');
+        if (response.ok) {
+            const html = await response.text();
+            document.getElementById('privacy-body').innerHTML = html;
+        }
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
+
+getModalBody();
+```
+
 _Example_ of `routes.php` file:
 
 ````
 use \Videna\Core\Route;
 ...
 
-Route::view('/ajax/get-html', 'ajax/test.html');
+Route::view('/api/privacy-policy', 'api/privacy-policy.html');
 ````
-With this way the view from file `/App/Views/ajax/test.html` will be passed in the property `data.view` of AJAX response.
+In this way, the view from file `/App/Views/api/privacy-policy.html` will be passed in the property `data.view` of AJAX response.
 
-
+_Note:_ Since we do not pass any parameters to API, CSRF token is not required.
 
 # Passing data from API to JS script
 
