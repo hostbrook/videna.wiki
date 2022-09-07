@@ -147,7 +147,8 @@ Route::view('/api/privacy-policy', 'api/privacy-policy.html');
 ````
 In this way, the view from file `/App/Views/api/privacy-policy.html` will be passed in the property `data.view` of AJAX response.
 
-_Note:_ Since we do not pass any parameters to API, CSRF token is not required.
+> _Note:_ Since we do not pass any parameters to API, a CSRF token is not required.
+
 
 # Passing data from API to JS script
 
