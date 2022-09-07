@@ -8,16 +8,16 @@
 # Videna PHP Framework
 
 PHP MVC Micro-Framework, developed by [HostBrook](https://hostbrook.com) team.
-This fast and lightweight MVC framework was developed to use at the shared hostings for small-size projects, where the quantity of files and hosting speed are limited.
+This fast and lightweight MVC framework was developed to use at the shared hostings for small-size projects, where the number of files and hosting speed are limited.
 
 - Matches [PSR-1](https://www.php-fig.org/psr/psr-1/), [PSR-4](https://www.php-fig.org/psr/psr-4/), [PSR-5](https://github.com/php-fig/fig-standards/blob/master/proposed/phpdoc.md) and [PSR-12](https://www.php-fig.org/psr/psr-12/) Standards Recommendations.
-- Comes out of the box with [PHPMailer](https://github.com/PHPMailer/PHPMailer) SMTP mailer and CRSF protection.
+- Comes out of the box with [PHPMailer](https://github.com/PHPMailer/PHPMailer) SMTP mailer and CSRF protection.
 - Can work with applications where connection to a database is not required.
 - Pre-cooked for Maria/MySQL databases via PDO.
-- Pre-cooked Web API and Cron jobs controllers.
+- Pre-cooked Web Application and Cron jobs controllers.
 - Multi-language support.
-- Super light: 62 kB size of the framework core.
+- Super light: 64 kB size of the framework core.
 
-The framework landing page is a clone of this repository: [https://videna.hostbrook.com](https://videna.hostbrook.com)
+The framework landing page [https://videna.hostbrook.com](https://videna.hostbrook.com) is a clone of this repository: [https://github.com/hostbrook/videna](https://github.com/hostbrook/videna)
 
 The framework documantation: [https://github.com/hostbrook/videna/wiki](https://github.com/hostbrook/videna/wiki)
