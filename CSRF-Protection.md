@@ -2,8 +2,8 @@
 
 Videna framework uses two types of Cross-Site Request Forgery (CSRF) protection:
 
-- synchronizer token pattern - framework automatically generates a "token" for each active user session.
-- double submit cookies pattern - framework automatically generates a "csrf_token" for each request.
+- synchronizer token pattern - framework automatically generates a "token" for each active user session. This token is used to verify that the authenticated user is the person actually making the requests to the application. Since this token is stored in the user's session and changes each time the session is regenerated, a malicious application is unable to access it.
+- double submit cookies pattern - framework automatically generates a "csrf_token" for each request. Therefore you must provide the value of the CSRF token for each request where parameters are sent to the server.
 
 ## How to use
 
