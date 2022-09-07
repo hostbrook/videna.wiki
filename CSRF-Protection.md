@@ -5,16 +5,16 @@ Videna framework uses two types of Cross-Site Request Forgery (CSRF) protection:
 - synchronizer token pattern - framework automatically generates a "token" for each active user session.
 - double submit cookies pattern - framework automatically generates a "csrf_token" for each request.
 
-# How to use
+## How to use
 
-For each request where parameters are sent to the server you need to useone of the next option to provide  "csrf_token":
+For each request where parameters should be sent to the server you need to use one of the next options to provide "csrf_token":
 
-## Use token:
+- **Add token parameter in GET request:**
 ```
-$csrf->token = <?= $csrf->token ?>
+"csrf_token=<?= $csrf->token ?>"
 ```
 
-## Add hidden 'input' field in form:
+- **Add a hidden 'input' field in the HTML form for POST requests:**
 ```
 <input type="hidden" name="csrf_token" value="<?= $csrf->token ?>">
 ```
@@ -22,7 +22,7 @@ or simply:
 ```
 <?= $csrf->input ?>
 ```
-## Add JSON property in data request:
+- **Add JSON property in data request:**
 ```
 data: {
     "csrf_token": "<?= $csrf->input ?>"
@@ -35,7 +35,7 @@ data: {
 }
 ```
 
-# Store token in META tag
+## Store token in META tag
 
 You could, for example, store the token in an HTML meta tag:
 ```
@@ -44,4 +44,13 @@ You could, for example, store the token in an HTML meta tag:
 or simply:
 ```
 <?= $crsf->meta ?>
+```
+
+To get token value from the META tag you can use, for example, the next way:
+```
+const csrf_token = document.querySelector('meta[name="csrf_token"]').getAttribute("content");
+```
+or with jQuery:
+```
+const csrf_token = $('meta[name="csrf-token"]').attr('content');
 ```
