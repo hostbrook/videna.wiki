@@ -10,6 +10,7 @@
     /lang/
 /logs/
 /public/
+/src/
 /vendor/
 ```
 
@@ -28,7 +29,7 @@ The `Models` directory contains your models to work with database. You can organ
 **The App/Views/ Directory**
 
 The `Views` directory contains your views: page, mail layouts and templates. Some folder suggestions/examples are provided in demo application: 
-- `/Views/ajax/` - views for AJAX requests
+- `/Views/app/` - views for web application requests (JS fetch, AJAX, etc.)
 - `/Views/inc/` - templates that included in multiple views
 - `/Views/mail/` - templates for mails
 But you can organize internal folders structure in different menier, by your needs. More about that read in the section 'Views'
@@ -40,7 +41,7 @@ More about that read in the section 'Configure work environment'
 
 **The App/lang/ Directory**
 
-The `configs` directory contains language files to create multi-language application. More how to create multi-language website read in the section 'Localization'.
+The `lang` directory contains language files to create multi-language applications. More about how to create a multi-language website read in the section 'Localization'.
 
 **The logs/ Directory**
 
@@ -50,13 +51,17 @@ The `logs` directory contains application log files.
 
 The `public` directory contains the `index.php` file, which is the entry point for all requests entering your application and configures autoloading. This directory also houses your assets such as images, JavaScript, and CSS.
 
+**The src/ Directory**
+
+The `src` directory contains your raw, un-compiled assets such as LESS, CSS or JavaScript, etc.
+
 **The vendor/ Directory**
 
 The `vendor` directory contains your Composer dependencies.
 
 **Files in root directory**
 
-Files in the root directory required for control of your Composer and Git dependencies.
+Files in the root directory are required for control of your Composer, Webpack and Git dependencies.
 
 
 ## Workflow
