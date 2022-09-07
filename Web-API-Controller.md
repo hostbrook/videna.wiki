@@ -107,10 +107,13 @@ _Example_ of HTML file:
 <script src="https://code.jquery.com/jquery-latest.min.js"></script>
 <script>
 $.ajax({
-    url: "/ajax/get-html",
+    url: "/ajax/privacy-policy",
     dataType: 'json',
     success: function(data) {
-       $('div.view').html(data.view);
+        $('.hb-privacy-body').html(data.view);
+    },
+    error: function(jqXHR, textStatus, errorThrown) {
+        console.error(errorThrown);
     }
 });
 </script>
