@@ -1,14 +1,15 @@
 # Basic usage
 
-## API request with JavaScript FETCH via GET:
+## Request via JS FETCH (GET):
 
+_HTML/JavaScript file_:
 ````
 const getModalBody = async () => {
     try {
-        const response = await fetch('/api/privacy-policy');
+        const response = await fetch('/webapp/privacy-policy');
         if (response.ok) {
-            const html = await response.text();
-            document.getElementById('privacy-body').innerHTML = html;
+            const data = await response.json();
+            document.getElementById('privacy-body').innerHTML = data.view;
         }
     }
     catch (error) {
@@ -19,19 +20,45 @@ const getModalBody = async () => {
 getModalBody();
 ````
 
-## API request with JavaScript FETCH via POST:
+_Routes list (/App/configs/routes.php)_:
+
+````
+use \Videna\Core\Route;
+...
+
+Route::get('/webapp/privacy-policy', 'WebApp@GetPolicy');
+````
+
+_Controller (/App/Controllers/WebApp.php)_:
+````
+namespace App\Controllers;
+
+use \Videna\Core\View;
+
+class WebApp extends \Videna\Controllers\AppController
+{
+    public function actionGetPolicy()
+    {
+        View::set(['view' => View::render('/webapp/privacy-policy.html')]);
+    }
+}
+````
+
+> In this case, the view from file `/App/Views/webapp/privacy-policy.html` will be passed in the property `data.view` of AJAX response.
+
+## Request via JS FETCH (POST):
 
 ````
 async function SignInUser(user) {
 
-    user.crsf_token = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
+    user.crsf_token = document.querySelector('meta[name="csrf_token"]').getAttribute("content");
     let data = {
-      "csrf-token": "<?= $csrf->token ?>",
+      "csrf_token": "<?= $csrf->token ?>",
       "email": "user@email.com"
     }
 
     try {
-        const response = await fetch("/api/login", {
+        const response = await fetch("/app/login", {
             method: 'POST',
             body: JSON.stringify(data),
             headers: {
@@ -52,8 +79,16 @@ async function SignInUser(user) {
     }
 }
 ````
+_Routes list (/App/configs/routes.php)_:
 
-## API request with JavaScript AJAX:
+````
+use \Videna\Core\Route;
+...
+
+Route::add('/app/privacy-policy', 'WebAppx@ShowPol');
+````
+
+## Request via AJAX (GET):
 
 ````
 <script src="https://code.jquery.com/jquery-latest.min.js"></script>
@@ -88,7 +123,7 @@ namespace App\Controllers;
 
 use \Videna\Core\Router;
 
-class Ajax extends \Videna\Controllers\ApiController
+class Ajax extends \Videna\Controllers\AppController
 {
     public function actionTest()
     {
@@ -107,7 +142,7 @@ _Example_ of HTML file via AJAX request:
 <script src="https://code.jquery.com/jquery-latest.min.js"></script>
 <script>
 $.ajax({
-    url: "/api/privacy-policy",
+    url: "/app/privacy-policy",
     dataType: 'json',
     success: function(data) {
         $('.hb-privacy-body').html(data.view);
@@ -123,7 +158,7 @@ _Example_ of HTML file via JavaScript FETCH:
 ```
 const getModalBody = async () => {
     try {
-        const response = await fetch('/api/privacy-policy');
+        const response = await fetch('/app/privacy-policy');
         if (response.ok) {
             const html = await response.text();
             document.getElementById('privacy-body').innerHTML = html;
@@ -143,18 +178,18 @@ _Example_ of `routes.php` file:
 use \Videna\Core\Route;
 ...
 
-Route::view('/api/privacy-policy', 'api/privacy-policy.html');
+Route::view('/app/privacy-policy', 'app/privacy-policy.html');
 ````
-In this way, the view from file `/App/Views/api/privacy-policy.html` will be passed in the property `data.view` of AJAX response.
+In this way, the view from file `/App/Views/app/privacy-policy.html` will be passed in the property `data.view` of AJAX response.
 
-> _Note:_ Since we do not pass any parameters to API, a CSRF token is not required.
+> _Note:_ Since we used a 'GET' request, a CSRF token is not required.
 
 
-# Passing data from API to JS script
+# Passing data from application
 
 ## Default passed data
 
-Any data returned from Videna API are in JSON format. By default, three properties are always returned:
+Any data returned from Videna application are in JSON format. By default, three properties are always returned:
 
 - property `.response` contains server's response code number.
 - property `.status` contains server's response state `200 OK` or an error state.
@@ -194,7 +229,7 @@ namespace App\Controllers;
 
 use \Videna\Core\View;
 
-class ApiTasks extends \Videna\Controllers\ApiController
+class ApiTasks extends \Videna\Controllers\AppController
 {
     public function actionTest()
     {
