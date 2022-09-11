@@ -1,5 +1,44 @@
 # Basic usage
 
+With controllers, you can provide the custom logic of your application.
+Videna framework provides four pre-cooked controllers:
+- HTTP controller `\Videna\Controllers\HttpController` handles HTTP requests to provide static and dynamic pages.
+- Application controller `\Videna\Controllers\AppController` handles requests to provide RESTful services.
+- Web API controller `\Videna\Controllers\ApiController` handles requests to provide API.
+- Cron job controller `\Videna\Controllers\CronJob` is responsible for cron jobs via command line or HTTP requests (test mode).
+
+
+# HTTP Controller
+
+HTTP controller `\Videna\Controllers\HttpController` handles HTTP requests to provide static and dynamic pages.
+- handles 'POST' and 'GET' request methods;
+- provides CSRF protection via double submit cookies pattern;
+- automatically provides a synchronizer token pattern for each active user session.
+
+## Render a simple view
+
+if you need simply load a view and no controller is required, you can use the static method `Route::view`.
+
+_Example_ of `routes.php` file:
+
+````
+use \Videna\Core\Route;
+...
+
+Route::view('/about', 'about.html');
+````
+In this way, the view from file `/App/Views/about.html` will be provided by the framework to browser.
+
+
+# Web Application Controller
+
+Application controller `\Videna\Controllers\AppController` handles requests to provide RESTful services.
+- handles 'POST', 'GET', 'PUT', DELETE and 'PATCH' requests methods;
+- return data in JSON format;
+- provides CSRF protection via double submit cookies pattern;
+- automatically provides a synchronizer token pattern for each active user session.
+
+
 ## Request via JS FETCH (GET):
 
 _HTML/JavaScript file_:
@@ -49,6 +88,7 @@ class WebApp extends \Videna\Controllers\AppController
 
 > In the example above, the view from file `/App/Views/webapp/privacy-policy.html` will be passed in the property `.html` of the framework response in JSON format.
 
+
 ## Request via JS FETCH (POST):
 
 ````
@@ -90,6 +130,7 @@ use \Videna\Core\Route;
 
 Route::add('/app/privacy-policy', 'WebAppx@ShowPol');
 ````
+
 
 ## Request via AJAX (GET):
 
