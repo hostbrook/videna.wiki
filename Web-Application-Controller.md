@@ -4,12 +4,14 @@
 
 _HTML/JavaScript file_:
 ````
+<div id="privacy-body"></div>
+...
 const getModalBody = async () => {
     try {
         const response = await fetch('/webapp/privacy-policy');
         if (response.ok) {
-            const data = await response.json();
-            document.getElementById('privacy-body').innerHTML = data.view;
+            const jsonResponse = await response.json();
+            document.getElementById('privacy-body').innerHTML = jsonResponse.view;
         }
     }
     catch (error) {
