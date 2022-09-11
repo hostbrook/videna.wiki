@@ -12,7 +12,7 @@ const getModalBody = async () => {
         const response = await fetch('/webapp/privacy-policy');
         if (response.ok) {
             const jsonResponse = await response.json();
-            document.getElementById('privacy-body').innerHTML = jsonResponse.view;
+            document.getElementById('privacy-body').innerHTML = jsonResponse.html;
         }
     }
     catch (error) {
@@ -42,12 +42,12 @@ class WebApp extends \Videna\Controllers\AppController
 {
     public function actionGetPolicy()
     {
-        View::set(['view' => View::render('/webapp/privacy-policy.html')]);
+        View::set(['html' => View::render('/webapp/privacy-policy.html')]);
     }
 }
 ````
 
-> In this case, the view from file `/App/Views/webapp/privacy-policy.html` will be passed in the property `data.view` of AJAX response.
+> In the example above, the view from file `/App/Views/webapp/privacy-policy.html` will be passed in the property `.html` of the framework response in JSON format.
 
 ## Request via JS FETCH (POST):
 
