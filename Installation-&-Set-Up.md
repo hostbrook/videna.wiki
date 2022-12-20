@@ -11,7 +11,7 @@ The command above will:
 
 _Note: the 'project_name' folder is a project root, but you need to setup at your hosting the Document Root: 'project_name'/public/_
 
-Next, update all required dependencies:
+Next, go to the project directory and update all required dependencies:
 ```shell
 composer update
 npm update
