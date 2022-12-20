@@ -15,6 +15,7 @@ Next, update all required dependencies:
 ```shell
 composer update
 npm update
+npx mix
 ```
 
 ## Configure work environment
