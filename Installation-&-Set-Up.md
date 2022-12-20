@@ -1,6 +1,6 @@
 ## Installation with demo website
 
-Via Composer, install the Videna demo project in the folder **above** your project root at your local host:
+Via Composer, install the Videna demo project in the folder that is **above** your future project root directory:
 ```shell
 composer create-project hostbrook/videna project_name
 ```
@@ -14,6 +14,7 @@ _Note: the 'project_name' folder is a project root, but you need to setup at you
 Next, update all required dependencies:
 ```shell
 composer update
+npm update
 ```
 
 ## Configure work environment
