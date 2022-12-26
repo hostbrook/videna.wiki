@@ -1,6 +1,6 @@
-The next constants are pre-defined in framework core and can not be changed:
+The next constants are pre-defined in the framework core and can not be changed:
 
-'''
+```
 // Current Framework Version:
 FWK_VERSION = '#.#' 
 // Current PHP Version:
@@ -40,3 +40,4 @@ RQST_HTTP = 'WEB HTTP request'
 RQST_API = 'API JSON request'
 RQST_APP = 'Web Application request'
 RQST_CRON = 'Cron job'
+```
