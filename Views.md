@@ -103,7 +103,7 @@ The next data are passed into the each view by default:
 **$config: array**
 ````
 \\ provides data from config file, for example:
-<?= $_['default language'] ?>
+<?= $config['default language'] ?>
 ````
 
 ## Passing custom data
