@@ -61,12 +61,31 @@ file `/App/configs/routs.php`:
 ```
 use \Videna\Core\Route;
 ...
-Route::post('/webapp/privacy-policy', 'WebApp@PrivacyPolicy');
+Route::get('/webapp/privacy-policy', 'WebApp@PrivacyPolicy');
+```
+
+file `/App/Controllers/WebApp.php`:
+```
+use \Videna\Core\View;
+...
+public function actionPrivacyPolicy()
+{
+    View::set([
+        'html' => View::render('/webapp/privacy-policy.php')
+    ]);
+}
+```
+
+file `/Views/inc/header.php`:
+```
+<head>
+<?= $csrf->meta ?>
+...
 ```
 
 file `/Views/inc/footer.php`:
 ```
-<div id="modal-privacy"></div>
+<div id="privacy-body"></div>
 
 ...
 
