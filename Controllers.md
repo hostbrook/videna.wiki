@@ -1,8 +1,8 @@
 # Basic usage
 
 With controllers, you can provide the custom logic of your application.
-Videna framework provides four pre-cooked controllers:
-- HTTP controller `\Videna\Controllers\HttpController` handles HTTP requests to provide static and dynamic pages.
+Videna framework provides four pre-cooked controllers that can be parents for your custom controllers:
+- HTTP controller `\Videna\Controllers\HttpController` handles HTTP `POST` and `GET` requests to provide static and dynamic pages.
 - Application controller `\Videna\Controllers\AppController` handles requests to provide RESTful services.
 - Web API controller `\Videna\Controllers\ApiController` handles requests to provide API.
 - Cron job controller `\Videna\Controllers\CronJob` is responsible for cron jobs via command line or HTTP requests (test mode).
@@ -12,7 +12,7 @@ Videna framework provides four pre-cooked controllers:
 
 HTTP controller `\Videna\Controllers\HttpController` handles HTTP requests to provide static and dynamic pages.
 - handles 'POST' and 'GET' request methods;
-- provides CSRF protection via double submit cookies pattern;
+- for 'POST' method provides CSRF protection via double submit cookies pattern;
 - automatically provides a synchronizer token pattern for each active user session.
 
 ## Render a simple view
