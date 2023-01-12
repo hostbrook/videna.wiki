@@ -23,13 +23,13 @@ use \Videna\Core\Route;
 Route::view('/hello', 'hello.php');
 ````
 
-If call controller/action, you must to set what view needs to be shown using the static property `View::$show`, for example:
+When calling controller/action, you must set the view needs to be shown using the method `View::setPath()`, for example:
 
 ````
 use \Videna\Core\View;
 ...
 
-View::$show = 'hello.php';
+View::setPath('hello.php');
 ````
 
 
