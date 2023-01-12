@@ -8,8 +8,8 @@ If your route only needs to return a view (for example, a static page), you may 
 Route::view(string $url_template, string $path): object
 ```
 Here:
-- `$url_template` is URL template
-- `$path` is path to the View, relatively from application `/App/` folder.
+- `$url_template` is the URL template
+- `$path` is the path to the View, relatively from application `/App/Views/` folder.
 
 _Example_. To show view `/App/Views/index.php`:
 ```
@@ -19,22 +19,34 @@ Route::view('/home', 'index.php');
 ```
 
 ## Assign a controller to a route 
-If some logic is required before showing the view you need to assign your custom controller and action for the route. For that you may use the `Route::add` method.
-This method allows you to register routes that respond to any HTTP verb (GET, POST, etc.):
+If some logic is required before showing the view, you need to assign your custom controller and action for the route. For that, you need to use the method depending on the request type:
 ```
-Route::add(string $url_template, string $controller@action): object
+// The HTTP GET method is used to read (or retrieve) a representation of a resource:
+Route::get(string $url_template, string $controller@action): object
+
+// The POST method is most often utilized to create new resources:
+Route::post(string $url_template, string $controller@action): object
+
+// The PATCH method applies partial modifications to a resource:
+Route::patch(string $url_template, string $controller@action): object
+
+// DELETE is used to delete a resource identified by filters or ID:
+Route::delete(string $url_template, string $controller@action): object
+
+// The PUT method replaces all current representations of the target resource with the request payload:
+Route::put(string $url_template, string $controller@action): object
 ```
 Here:
-- `$url_template` is URL template
-- `$controller@action` is a string with controller name and action name. Controller should be declared with namespace relatively from `App\\Controllers\\`.
+- `$url_template` is the URL template
+- `$controller@action` is a string with the controller and action names. The controller should be declared with namespace relatively from `App\\Controllers\\`.
 
 _Example_. To run controller `Dashboard` from the folder `/App/Controllers/Admin/Dashboard.php` and default action:
 ```
 use \Videna\Core\Route;
 
-Route::add('/dashboard', 'Admin\\Dashboard@Index');
+Route::get('/dashboard', 'Admin\\Dashboard@Index');
 ```
-_Note_: Do not forget to declare required View in the controller action.
+_Note_: Do not forget to declare the required View in the controller action.
 
 ## Redirect Routes
 If you are defining a route that redirects to another URI, you may use the `Route::redirect` method:
