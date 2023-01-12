@@ -3,7 +3,7 @@
 Videna framework uses two types of Cross-Site Request Forgery (CSRF) protection:
 
 - **synchronizer token pattern** - framework automatically generates a "token" for each active user session. This token is used to verify that the authenticated user is the person actually making the requests to the application. Since this token is stored in the user's session and changes each time the session is regenerated, a malicious application is unable to access it.
-- **double submit cookies pattern** - framework automatically generates a "csrf_token" for each request. Therefore you must provide the value of the CSRF token for each request where parameters are sent to the server.
+- **double submit cookies pattern** - framework automatically generates a "csrf_token" token to save it in cookies. Therefore you must provide the value of the CSRF token for each request _where parameters are sent to the server_: at every request method for `AppController` and at "POST" request for `HttpController`.
 
 ## How to use
 
@@ -53,4 +53,44 @@ const csrf_token = document.querySelector('meta[name="csrf_token"]').getAttribut
 or with jQuery:
 ```
 const csrf_token = $('meta[name="csrf-token"]').attr('content');
+```
+
+## Example:
+
+file `/App/configs/routs.php`:
+```
+use \Videna\Core\Route;
+...
+Route::post('/webapp/privacy-policy', 'WebApp@PrivacyPolicy');
+```
+
+file `/Views/inc/footer.php`:
+```
+<div id="modal-privacy"></div>
+
+...
+
+<script>
+const getModalBody = async () => {
+    const data = JSON.stringify({<?= $csrf->json ?>});
+    try {
+        const response = await fetch('/webapp/privacy-policy', {
+            method: 'GET',
+            body: data,
+            headers: {
+                'Content-type': 'application/json'
+            }
+        });
+        if (response.ok) {
+            const jsonResponse = await response.json();
+            document.getElementById('privacy-body').innerHTML = jsonResponse.html;
+        }
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
+
+getModalBody();
+</script>
 ```
